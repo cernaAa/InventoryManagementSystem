@@ -1,4 +1,5 @@
-﻿using System;
+﻿#nullable disable
+using System;
 using InventoryManagementSystem.Models;
 
 namespace InventoryManagementSystem
@@ -33,7 +34,7 @@ namespace InventoryManagementSystem
                 Console.WriteLine("0. Exit");
                 Console.Write("\nSelect an option: ");
 
-                string choice = Console.ReadLine();
+                string choice = Console.ReadLine()!; 
                 Console.Clear();
 
                 // try-catch block prevents the app from crashing if the user makes a mistake
@@ -43,22 +44,22 @@ namespace InventoryManagementSystem
                     {
                         case "1":
                             Console.Write("Enter Category Name: ");
-                            manager.AddCategory(Console.ReadLine());
+                            manager.AddCategory(Console.ReadLine()!);
                             Console.WriteLine("Category added successfully!");
                             break;
                         case "2":
-                            Console.Write("Enter Supplier Name: "); string supName = Console.ReadLine();
-                            Console.Write("Enter Contact Info: "); string supContact = Console.ReadLine();
+                            Console.Write("Enter Supplier Name: "); string supName = Console.ReadLine()!;
+                            Console.Write("Enter Contact Info: "); string supContact = Console.ReadLine()!;
                             manager.AddSupplier(supName, supContact);
                             Console.WriteLine("Supplier added successfully!");
                             break;
                         case "3":
-                            Console.Write("Product Name: "); string name = Console.ReadLine();
-                            Console.Write("Price: "); decimal price = decimal.Parse(Console.ReadLine());
-                            Console.Write("Initial Stock: "); int stock = int.Parse(Console.ReadLine());
-                            Console.Write("Low Stock Threshold: "); int threshold = int.Parse(Console.ReadLine());
-                            Console.Write("Category ID (Try 1): "); int catId = int.Parse(Console.ReadLine());
-                            Console.Write("Supplier ID (Try 1): "); int supId = int.Parse(Console.ReadLine());
+                            Console.Write("Product Name: "); string name = Console.ReadLine()!;
+                            Console.Write("Price: "); decimal price = decimal.Parse(Console.ReadLine()!);
+                            Console.Write("Initial Stock: "); int stock = int.Parse(Console.ReadLine()!);
+                            Console.Write("Low Stock Threshold: "); int threshold = int.Parse(Console.ReadLine()!);
+                            Console.Write("Category ID (Try 1): "); int catId = int.Parse(Console.ReadLine()!);
+                            Console.Write("Supplier ID (Try 1): "); int supId = int.Parse(Console.ReadLine()!);
                             manager.AddProduct(name, price, stock, threshold, catId, supId);
                             Console.WriteLine("Product added successfully!");
                             break;
@@ -69,30 +70,30 @@ namespace InventoryManagementSystem
                             break;
                         case "5":
                             Console.Write("Enter product name to search: ");
-                            var foundProduct = manager.SearchProduct(Console.ReadLine());
+                            var foundProduct = manager.SearchProduct(Console.ReadLine()!);
                             Console.WriteLine($"Found - ID: {foundProduct.ProductId} | {foundProduct.Name} | Stock: {foundProduct.StockQuantity}");
                             break;
                         case "6":
-                            Console.Write("Enter Product ID to Update: "); int updateId = int.Parse(Console.ReadLine());
-                            Console.Write("New Name: "); string newName = Console.ReadLine();
-                            Console.Write("New Price: "); decimal newPrice = decimal.Parse(Console.ReadLine());
+                            Console.Write("Enter Product ID to Update: "); int updateId = int.Parse(Console.ReadLine()!);
+                            Console.Write("New Name: "); string newName = Console.ReadLine()!;
+                            Console.Write("New Price: "); decimal newPrice = decimal.Parse(Console.ReadLine()!);
                             manager.UpdateProduct(updateId, newName, newPrice);
                             Console.WriteLine("Product updated!");
                             break;
                         case "7":
-                            Console.Write("Enter Product ID to Delete: "); int deleteId = int.Parse(Console.ReadLine());
+                            Console.Write("Enter Product ID to Delete: "); int deleteId = int.Parse(Console.ReadLine()!);
                             manager.DeleteProduct(deleteId);
                             Console.WriteLine("Product deleted!");
                             break;
                         case "8":
-                            Console.Write("Product ID to Restock: "); int restockId = int.Parse(Console.ReadLine());
-                            Console.Write("Quantity to Add: "); int rQty = int.Parse(Console.ReadLine());
+                            Console.Write("Product ID to Restock: "); int restockId = int.Parse(Console.ReadLine()!);
+                            Console.Write("Quantity to Add: "); int rQty = int.Parse(Console.ReadLine()!);
                             manager.Restock(restockId, rQty);
                             Console.WriteLine("Stock restocked!");
                             break;
                         case "9":
-                            Console.Write("Product ID to Deduct: "); int deductId = int.Parse(Console.ReadLine());
-                            Console.Write("Quantity to Deduct: "); int dQty = int.Parse(Console.ReadLine());
+                            Console.Write("Product ID to Deduct: "); int deductId = int.Parse(Console.ReadLine()!);
+                            Console.Write("Quantity to Deduct: "); int dQty = int.Parse(Console.ReadLine()!);
                             manager.DeductStock(deductId, dQty);
                             Console.WriteLine("Stock deducted!");
                             break;
@@ -117,14 +118,12 @@ namespace InventoryManagementSystem
                             break;
                     }
                 }
-                // Catches if the user types a letter instead of a number for price/ID
                 catch (FormatException) 
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("Input Error: Please enter valid numbers for prices, IDs, and stock quantities.");
                     Console.ResetColor();
                 }
-                // Catches all logic errors from the manager (like trying to deduct stock we don't have)
                 catch (Exception ex) 
                 {
                     Console.ForegroundColor = ConsoleColor.Red;
