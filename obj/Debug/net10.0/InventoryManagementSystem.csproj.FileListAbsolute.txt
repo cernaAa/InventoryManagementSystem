@@ -12,3 +12,4 @@ C:\Users\Lenovo\InventoryManagementSystem\obj\Debug\net10.0\refint\InventoryMana
 C:\Users\Lenovo\InventoryManagementSystem\obj\Debug\net10.0\InventoryManagementSystem.pdb
 C:\Users\Lenovo\InventoryManagementSystem\obj\Debug\net10.0\InventoryManagementSystem.genruntimeconfig.cache
 C:\Users\Lenovo\InventoryManagementSystem\obj\Debug\net10.0\ref\InventoryManagementSystem.dll
+C:\Users\Lenovo\InventoryManagementSystem\obj\Debug\net10.0\InventoryManagementSystem.sourcelink.json

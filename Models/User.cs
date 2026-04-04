@@ -1,18 +1,18 @@
+#nullable disable
 namespace InventoryManagementSystem.Models
 {
     public class User
     {
-        // 'private set' protects the ID so it can't be changed after the user is created (Encapsulation)
-        public int UserId { get; private set; } 
-        public string Username { get; set; }
-        public string Role { get; set; }
+        // EXPLANATION: Properties use 'private set' so they cannot be altered after login creation.
+        public int UserId { get; private set; }
+        public string Username { get; private set; }
+        public string Password { get; private set; }
 
-        // The constructor sets the initial values when we create a new User object
-        public User(int id, string username, string role)
+        public User(int id, string username, string password)
         {
             UserId = id;
             Username = username;
-            Role = role;
+            Password = password;
         }
     }
 }

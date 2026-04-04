@@ -1,3 +1,4 @@
+#nullable disable
 using System;
 
 namespace InventoryManagementSystem.Models
@@ -5,12 +6,12 @@ namespace InventoryManagementSystem.Models
     public class Product
     {
         public int ProductId { get; private set; }
-        public string Name { get; set; }
-        public decimal Price { get; set; }
+        public string Name { get; private set; }
+        public decimal Price { get; private set; }
         public int StockQuantity { get; private set; }
-        public int LowStockThreshold { get; set; }
-        public int CategoryId { get; set; }
-        public int SupplierId { get; set; }
+        public int LowStockThreshold { get; private set; }
+        public int CategoryId { get; private set; }
+        public int SupplierId { get; private set; }
 
         public Product(int id, string name, decimal price, int stock, int threshold, int categoryId, int supplierId)
         {
@@ -23,18 +24,22 @@ namespace InventoryManagementSystem.Models
             SupplierId = supplierId;
         }
 
-        // I put the stock logic inside the Product class to keep the data safe (Encapsulation)
+        public void UpdateDetails(string newName, decimal newPrice)
+        {
+            Name = newName;
+            Price = newPrice;
+        }
+
+        // Encapsulation secures the stock. It can only be changed via these methods.
         public void AddStock(int amount)
         {
-            if (amount <= 0) throw new ArgumentException("Amount must be greater than zero.");
             StockQuantity += amount;
         }
 
         public void DeductStock(int amount)
         {
-            if (amount <= 0) throw new ArgumentException("Amount must be greater than zero.");
-            // I prevent the stock from going below zero
-            if (StockQuantity < amount) throw new InvalidOperationException("Insufficient stock to deduct!");
+            if (amount > StockQuantity)
+                throw new Exception("Cannot deduct more than available stock!");
             StockQuantity -= amount;
         }
     }
